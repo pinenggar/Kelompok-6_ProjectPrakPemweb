@@ -1,4 +1,4 @@
-# SparepartKu - Marketplace Jual Beli Sparepart (Motor, Mobil & Lainnya)
+# PartHub - Marketplace Jual Beli Sparepart (Motor, Mobil & Lainnya)
 
 PHP Native + MySQLi + Bootstrap 5.
 

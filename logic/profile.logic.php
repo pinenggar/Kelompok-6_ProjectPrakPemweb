@@ -1,6 +1,9 @@
 <?php
-session_start();
+require_once __DIR__ . "/../components/session.php";
+app_session_start();
 require_once __DIR__ . "/../config/koneksi.php";
+require_once __DIR__ . "/../components/remember_me.php";
+remember_me_restore_session($koneksi);
 
 if (!isset($_SESSION['login'])) {
   header("location: ../login.php?status=harus_login");
@@ -58,8 +61,29 @@ if ($changePassword) {
   mysqli_stmt_bind_param($stmt, "ssi", $username, $no_wa, $id_user);
 }
 
+if ($changePassword && !mysqli_begin_transaction($koneksi)) {
+  mysqli_stmt_close($stmt);
+  error_log("Gagal memulai transaksi perubahan password pengguna {$id_user}: " . mysqli_error($koneksi));
+  header("location: ../profile.php?status=profile_error");
+  exit;
+}
+
 if (mysqli_stmt_execute($stmt)) {
   mysqli_stmt_close($stmt);
+  if ($changePassword) {
+    try {
+      remember_me_revoke_user($koneksi, $id_user);
+      if (!mysqli_commit($koneksi)) {
+        throw new RuntimeException('Gagal menyimpan transaksi perubahan password.');
+      }
+    } catch (RuntimeException $error) {
+      mysqli_rollback($koneksi);
+      error_log("Gagal mencabut token ingat saya pengguna {$id_user}: " . $error->getMessage());
+      header("location: ../profile.php?status=profile_error");
+      exit;
+    }
+    if (isset($_COOKIE[REMEMBER_ME_COOKIE])) remember_me_clear_cookie();
+  }
   $_SESSION['username'] = $username;
   mysqli_close($koneksi);
   header("location: ../profile.php?status=profile_saved");
@@ -69,6 +93,7 @@ if (mysqli_stmt_execute($stmt)) {
 $error = mysqli_stmt_error($stmt);
 $errorCode = mysqli_errno($koneksi);
 mysqli_stmt_close($stmt);
+if ($changePassword) mysqli_rollback($koneksi);
 mysqli_close($koneksi);
 if ($errorCode === 1062) {
   header("location: ../profile.php?status=profile_duplicate");

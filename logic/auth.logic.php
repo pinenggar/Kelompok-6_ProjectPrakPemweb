@@ -1,6 +1,9 @@
 <?php
-session_start();
+require_once __DIR__ . "/../components/session.php";
+require_once __DIR__ . "/../components/remember_me.php";
+app_session_start();
 require_once __DIR__ . "/../config/koneksi.php";
+remember_me_restore_session($koneksi);
 
 // REGISTER
 if (isset($_POST['register'])) {
@@ -49,6 +52,11 @@ if (isset($_POST['login'])) {
     $_SESSION['login']    = true;
     $_SESSION['id_user']  = $data['id_user'];
     $_SESSION['username'] = $data['username'];
+    if (isset($_POST['remember_me']) && $_POST['remember_me'] === '1') {
+      remember_me_issue($koneksi, (int)$data['id_user']);
+    } else {
+      remember_me_revoke_current($koneksi);
+    }
     header("location: ../index.php");
   } else {
     header("location: ../login.php?status=gagal_login");
@@ -58,7 +66,9 @@ if (isset($_POST['login'])) {
 
 // LOGOUT
 if (isset($_POST['logout'])) {
+  remember_me_revoke_current($koneksi);
   session_unset();
+  app_clear_session_cookie();
   session_destroy();
   header("location: ../index.php");
   exit;

@@ -1,6 +1,9 @@
 <?php
-session_start();
+require_once __DIR__ . "/../components/session.php";
+app_session_start();
 require_once __DIR__ . "/../config/koneksi.php";
+require_once __DIR__ . "/../components/remember_me.php";
+remember_me_restore_session($koneksi);
 
 if (!isset($_SESSION['login'])) { header("location: ../login.php?status=harus_login"); exit; }
 

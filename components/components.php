@@ -1,5 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) session_start();
+require_once __DIR__ . '/session.php';
+app_session_start();
 
 // ---------- HELPER ----------
 function e($str) { return htmlspecialchars((string)$str, ENT_QUOTES, 'UTF-8'); }
@@ -20,6 +21,7 @@ function gambar($url) {
 
 function head($title)
 {
+  $styleVersion = filemtime(__DIR__ . '/../css/style.css');
 ?>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,12 +31,18 @@ function head($title)
     rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
     crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=<?= e($styleVersion) ?>">
 <?php
 }
 
 function footer()
 { ?>
+  <footer class="site-footer">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <?php brandLogo(); ?>
+      <p class="mb-0">copy right PT. Pelita &amp; sidiq</p>
+    </div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <?php }
 
@@ -87,7 +95,7 @@ function cardSparepart($d)
   <div class="card card-sparepart h-100 shadow-sm">
     <div class="position-relative">
       <img src="<?= e(gambar($d['gambar_url'])) ?>" class="card-img-top" alt="<?= e($d['nama_sparepart']) ?>" loading="lazy"
-           onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Gambar+Error'">
+          onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Gambar+Error'">
       <?php if ($terjual): ?><span class="badge text-bg-danger badge-status">Terjual</span><?php endif; ?>
     </div>
     <div class="card-body d-flex flex-column">

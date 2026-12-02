@@ -1,31 +1,7 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Waktu pembuatan: 02 Des 2026 pada 16.37
--- Versi server: 10.11.16-MariaDB
--- Versi PHP: 8.5.12
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
+CREATE DATABASE IF NOT EXISTS `marketplace_sparepart` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `marketplace_sparepart`;
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Basis data: `marketplace_sparepart`
---
-
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `remember_tokens`
---
 
 CREATE TABLE `remember_tokens` (
   `selector` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
@@ -35,11 +11,6 @@ CREATE TABLE `remember_tokens` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `sparepart`
---
 
 CREATE TABLE `sparepart` (
   `id_sparepart` int(11) NOT NULL,
@@ -54,9 +25,7 @@ CREATE TABLE `sparepart` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `sparepart`
---
+
 
 INSERT INTO `sparepart` (`id_sparepart`, `id_user`, `nama_sparepart`, `kategori`, `kondisi`, `harga`, `deskripsi`, `status`, `gambar_url`, `created_at`) VALUES
 (1, 1, 'Kampas Rem Depan Motor Matic', 'Motor', 'Baru', 45000, 'Kampas rem cakram depan, cocok untuk Vario/Beat/Scoopy.', 'Tersedia', 'uploads/sparepart/fca05cea5ba95639ecd33ff56bd787d7.jpg', '2026-11-23 21:34:08'),
@@ -112,11 +81,6 @@ INSERT INTO `sparepart` (`id_sparepart`, `id_user`, `nama_sparepart`, `kategori`
 (51, 1, 'Cover Mobil Outdoor', 'Lainnya', 'Baru', 310000, 'Cover pelindung kendaraan dari debu dan cuaca untuk pemakaian luar ruang.', 'Tersedia', 'uploads/sparepart/4bb3049cc8ffbce974a18c0ac486c036.jpg', '2026-12-01 22:27:30'),
 (52, 1, 'Car Audio Bluetooth 1 DIN', 'Lainnya', 'Bekas', 320000, 'Head unit Bluetooth bekas pakai, semua fungsi normal.', 'Tersedia', 'uploads/sparepart/65af2fc126eaf06fbe5863261903f9c8.jpg', '2026-12-01 22:27:30');
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `users`
---
 
 CREATE TABLE `users` (
   `id_user` int(11) NOT NULL,
@@ -129,74 +93,42 @@ CREATE TABLE `users` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `users`
---
 
 INSERT INTO `users` (`id_user`, `username`, `no_wa`, `alamat`, `foto_profil`, `foto_sampul`, `password`, `created_at`) VALUES
 (1, 'budi', '081234360108', 'Maguwo, sleman, Yogyakarta', 'uploads/profile/64c255af6bda5d7c9ef7216ee17aaa9d.jpg', 'uploads/profile/631a721c8449c6b726be693e4cb597fc.jpg', '$2y$12$t9dvKnFHKiblyD5ALOQ0cO2zTua93cdfCkWKt/iX0F5f/HJPyWUG6', '2026-11-23 21:34:08'),
 (2, 'pelita', '087779051017', 'Semarang', 'uploads/profile/c60412304788b243f4ec2319927495b1.jpg', 'uploads/profile/0945cc4ff4b46adc37d76d1b32336814.jpg', '$2y$12$7svwmWRMSzC2.8doWpeQO.Fm.del/nqY1q6cMoXgK/UFqfX.aE0Ty', '2026-11-23 21:38:12'),
 (3, 'pais', '081373723690', 'Batam', '', '', '$2y$12$zfaUyFxtfi8HlcTdGt21nuGI1bA/GnV5s6A0YSsvcB21.87fMASZ2', '2026-11-23 22:11:52');
 
---
--- Indeks untuk tabel yang dibuang
---
 
---
--- Indeks untuk tabel `remember_tokens`
---
 ALTER TABLE `remember_tokens`
   ADD PRIMARY KEY (`selector`),
   ADD KEY `id_user` (`id_user`),
   ADD KEY `expires_at` (`expires_at`);
 
---
--- Indeks untuk tabel `sparepart`
---
+
 ALTER TABLE `sparepart`
   ADD PRIMARY KEY (`id_sparepart`),
   ADD KEY `id_user` (`id_user`);
 
---
--- Indeks untuk tabel `users`
---
+
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `username` (`username`);
 
---
--- AUTO_INCREMENT untuk tabel yang dibuang
---
 
---
--- AUTO_INCREMENT untuk tabel `sparepart`
---
+
 ALTER TABLE `sparepart`
   MODIFY `id_sparepart` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
---
--- AUTO_INCREMENT untuk tabel `users`
---
+
 ALTER TABLE `users`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
---
--- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
---
 
---
--- Ketidakleluasaan untuk tabel `remember_tokens`
---
 ALTER TABLE `remember_tokens`
   ADD CONSTRAINT `fk_remember_tokens_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE;
 
---
--- Ketidakleluasaan untuk tabel `sparepart`
---
+
 ALTER TABLE `sparepart`
   ADD CONSTRAINT `fk_sparepart_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE;
 COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

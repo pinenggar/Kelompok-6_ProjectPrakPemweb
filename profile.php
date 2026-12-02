@@ -5,7 +5,7 @@ require_once "config/koneksi.php";
 
 $status = $_GET['status'] ?? '';
 $id_user = (int)$_SESSION['id_user'];
-$stmt = mysqli_prepare($koneksi, "SELECT username, no_wa FROM users WHERE id_user = ?");
+$stmt = mysqli_prepare($koneksi, "SELECT username, no_wa, alamat FROM users WHERE id_user = ?");
 mysqli_stmt_bind_param($stmt, "i", $id_user);
 mysqli_stmt_execute($stmt);
 $profile = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -42,6 +42,11 @@ if (!$profile) {
         <div class="mb-4">
           <label for="no_wa" class="form-label">Nomor WhatsApp</label>
           <input type="text" class="form-control" id="no_wa" name="no_wa" maxlength="20" pattern="[0-9+]{8,20}" value="<?= e($profile['no_wa']) ?>" required>
+        </div>
+        <div class="mb-4">
+          <label for="alamat" class="form-label">Alamat</label>
+          <textarea class="form-control" id="alamat" name="alamat" rows="3" maxlength="255" required><?= e($profile['alamat']) ?></textarea>
+          <div class="form-text">Alamat ini akan ditampilkan pada kartu dan detail semua produk yang Anda jual.</div>
         </div>
 
         <h2 class="h5">Ubah Password <span class="text-muted fw-normal">(opsional)</span></h2>

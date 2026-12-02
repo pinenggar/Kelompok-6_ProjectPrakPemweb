@@ -70,7 +70,7 @@ function listAlert($status)
     case "gagal":             alert("danger", "Error: Terjadi kesalahan"); break;
     case "profile_saved":     alert("success", "Profil berhasil diperbarui."); break;
     case "profile_duplicate": alert("danger", "Username sudah digunakan akun lain."); break;
-    case "profile_invalid":   alert("danger", "Username atau nomor WhatsApp tidak valid."); break;
+    case "profile_invalid":   alert("danger", "Username, nomor WhatsApp, atau alamat tidak valid."); break;
     case "profile_current_password": alert("danger", "Password saat ini tidak sesuai."); break;
     case "profile_password_mismatch": alert("danger", "Konfirmasi password baru tidak sama."); break;
     case "profile_error":     alert("danger", "Profil gagal diperbarui. Silakan coba lagi."); break;
@@ -105,6 +105,7 @@ function cardSparepart($d)
       </div>
       <h5 class="card-title"><?= e($d['nama_sparepart']) ?></h5>
       <p class="card-text m-0 small text-muted">Penjual: <?= e($d['username']) ?></p>
+      <p class="card-text m-0 small text-muted mb-2">Lokasi: <?= e($d['alamat'] ?: 'Alamat belum diisi') ?></p>
       <p class="card-text m-0 mb-3 fs-5 fw-bold text-accent"><?= rupiah($d['harga']) ?></p>
 
       <div class="mt-auto">

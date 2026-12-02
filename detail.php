@@ -5,7 +5,7 @@ require_once "config/koneksi.php";
 
 $id = (int)($_GET['id'] ?? 0);
 
-$sql = "SELECT s.*, u.username, u.no_wa FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE s.id_sparepart = ?";
+$sql = "SELECT s.*, u.username, u.no_wa, u.alamat FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE s.id_sparepart = ?";
 $stmt = mysqli_prepare($koneksi, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
@@ -59,6 +59,7 @@ $pesan = urlencode("Halo, saya tertarik dengan sparepart \"{$data['nama_sparepar
             <span class="fw-bold <?= $tersedia ? 'text-success' : 'text-danger' ?>"><?= e($data['status']) ?></span>
           </p>
           <p class="m-0"><span class="fw-bold">Penjual : </span><?= e($data['username']) ?></p>
+          <p class="m-0"><span class="fw-bold">Lokasi : </span><?= nl2br(e($data['alamat'] ?: 'Alamat belum diisi')) ?></p>
           <p class="mb-3"><span class="fw-bold">Dipasang : </span><?= e(date('d M Y', strtotime($data['created_at']))) ?></p>
 
           <h6 class="fw-bold">Deskripsi</h6>

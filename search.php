@@ -7,7 +7,7 @@ $q = trim($_GET['q'] ?? '');
 $kategori = $_GET['kategori'] ?? '';
 $kategoriValid = in_array($kategori, ['Motor', 'Mobil', 'Lainnya'], true);
 
-$sql = "SELECT s.*, u.username FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE 1=1";
+$sql = "SELECT s.*, u.username, u.alamat FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE 1=1";
 if ($q !== '') {
   $sql .= " AND s.nama_sparepart LIKE ?";
 }

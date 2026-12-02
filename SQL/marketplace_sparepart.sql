@@ -6,6 +6,7 @@ CREATE TABLE `users` (
   `id_user` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(100) NOT NULL,
   `no_wa` varchar(20) NOT NULL,
+  `alamat` varchar(255) NOT NULL DEFAULT '',
   `password` varchar(255) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id_user`),
@@ -40,8 +41,8 @@ CREATE TABLE `sparepart` (
   CONSTRAINT `fk_sparepart_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `users` (`id_user`, `username`, `no_wa`, `password`) VALUES
-(1, 'budi', '081234567890', '$2y$10$RVRNpNI/gJcMTxcTgJTgbeM9I9Q5.NPYCGtxY/sw8PqzW8SHHzl76');
+INSERT INTO `users` (`id_user`, `username`, `no_wa`, `alamat`, `password`) VALUES
+(1, 'budi', '081234567890', 'Jakarta', '$2y$10$RVRNpNI/gJcMTxcTgJTgbeM9I9Q5.NPYCGtxY/sw8PqzW8SHHzl76');
 
 INSERT INTO `sparepart` (`id_user`, `nama_sparepart`, `kategori`, `kondisi`, `harga`, `deskripsi`, `status`, `gambar_url`) VALUES
 (1, 'Kampas Rem Depan Motor Matic', 'Motor', 'Baru', 45000, 'Kampas rem cakram depan, cocok untuk Vario/Beat/Scoopy.', 'Tersedia', 'https://placehold.co/600x400?text=Kampas+Rem'),

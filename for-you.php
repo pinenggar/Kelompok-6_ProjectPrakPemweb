@@ -5,7 +5,7 @@ require_once "config/koneksi.php";
 
 $result = mysqli_query(
   $koneksi,
-  "SELECT s.*, u.username FROM sparepart s JOIN users u ON u.id_user = s.id_user ORDER BY s.id_sparepart DESC LIMIT 12"
+  "SELECT s.*, u.username, u.alamat FROM sparepart s JOIN users u ON u.id_user = s.id_user ORDER BY s.id_sparepart DESC LIMIT 12"
 );
 ?>
 <!DOCTYPE html>

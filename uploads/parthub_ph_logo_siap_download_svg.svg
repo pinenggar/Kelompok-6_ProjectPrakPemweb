@@ -1,0 +1,41 @@
+<svg width="460" height="196" viewBox="0 0 460 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="cardShadow" x="0" y="0" width="460" height="196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D9480F" flood-opacity="0.08"/>
+    </filter>
+    <filter id="tileShadow" x="40" y="28" width="380" height="96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E2022" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Halo Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="16" y="14" width="428" height="164" rx="22" fill="#FFF9F2" stroke="#D9480F" stroke-opacity="0.18" stroke-width="1.5"/>
+  </g>
+
+  <!-- Part & Hub Split-Cut Tiles -->
+  <g filter="url(#tileShadow)">
+    <!-- Left Tile: Part (#1E2022) -->
+    <path d="M74 36H236C239.2 36 241.5 39 240.8 42.1L231.2 98.1C230.7 100.9 228.3 103 225.4 103H63.4C60.2 103 57.9 100 58.6 96.9L68.2 40.9C68.7 38.1 71.1 36 74 36Z" fill="#1E2022"/>
+
+    <!-- Hex Bolt Icon -->
+    <polygon points="94,58 103.5,63.5 103.5,74.5 94,80 84.5,74.5 84.5,63.5" stroke="#F59E0B" stroke-width="2.4" fill="none"/>
+    <circle cx="94" cy="69" r="3.4" fill="#F59E0B"/>
+
+    <!-- "Part" Text -->
+    <text x="116" y="82" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Part</text>
+
+    <!-- Right Tile: Hub (#D9480F) -->
+    <path d="M256 36H396C399.2 36 401.5 39 400.8 42.1L391.2 98.1C390.7 100.9 388.3 103 385.4 103H245.4C242.2 103 239.9 100 240.6 96.9L250.2 40.9C250.7 38.1 253.1 36 256 36Z" fill="#D9480F"/>
+
+    <!-- "Hub" Text -->
+    <text x="275" y="82" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Hub</text>
+  </g>
+
+  <!-- Bottom Caption: PH ◆ SPAREPART & MODIF VARIASI -->
+  <g transform="translate(0, 140)">
+    <text x="108" y="0" fill="#5F6368" font-family="'Chakra Petch', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">PH</text>
+    <polygon points="138,-8 142,-4 138,0 134,-4" fill="#D9480F"/>
+    <text x="152" y="0" fill="#5F6368" font-family="'Chakra Petch', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">SPAREPART &amp; MODIF VARIASI</text>
+  </g>
+</svg>

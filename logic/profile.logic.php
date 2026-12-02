@@ -13,11 +13,12 @@ if (!isset($_SESSION['login'])) {
 $id_user = (int)$_SESSION['id_user'];
 $username = trim($_POST['username'] ?? '');
 $no_wa = trim($_POST['no_wa'] ?? '');
+$alamat = trim($_POST['alamat'] ?? '');
 $password_current = $_POST['password_current'] ?? '';
 $password_new = $_POST['password_new'] ?? '';
 $password_confirm = $_POST['password_confirm'] ?? '';
 
-if ($username === '' || strlen($username) > 100 || !preg_match('/^[0-9+]{8,20}$/', $no_wa)) {
+if ($username === '' || strlen($username) > 100 || !preg_match('/^[0-9+]{8,20}$/', $no_wa) || $alamat === '' || strlen($alamat) > 255) {
   header("location: ../profile.php?status=profile_invalid");
   exit;
 }
@@ -54,11 +55,11 @@ if ($changePassword) {
   }
 
   $password_hash = password_hash($password_new, PASSWORD_DEFAULT);
-  $stmt = mysqli_prepare($koneksi, "UPDATE users SET username = ?, no_wa = ?, password = ? WHERE id_user = ?");
-  mysqli_stmt_bind_param($stmt, "sssi", $username, $no_wa, $password_hash, $id_user);
+  $stmt = mysqli_prepare($koneksi, "UPDATE users SET username = ?, no_wa = ?, alamat = ?, password = ? WHERE id_user = ?");
+  mysqli_stmt_bind_param($stmt, "ssssi", $username, $no_wa, $alamat, $password_hash, $id_user);
 } else {
-  $stmt = mysqli_prepare($koneksi, "UPDATE users SET username = ?, no_wa = ? WHERE id_user = ?");
-  mysqli_stmt_bind_param($stmt, "ssi", $username, $no_wa, $id_user);
+  $stmt = mysqli_prepare($koneksi, "UPDATE users SET username = ?, no_wa = ?, alamat = ? WHERE id_user = ?");
+  mysqli_stmt_bind_param($stmt, "sssi", $username, $no_wa, $alamat, $id_user);
 }
 
 if ($changePassword && !mysqli_begin_transaction($koneksi)) {

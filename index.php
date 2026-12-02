@@ -15,7 +15,7 @@ mysqli_stmt_execute($stmt);
 $myCount = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
 mysqli_stmt_close($stmt);
 
-$sql = "SELECT s.*, u.username FROM sparepart s JOIN users u ON u.id_user = s.id_user";
+$sql = "SELECT s.*, u.username, u.alamat FROM sparepart s JOIN users u ON u.id_user = s.id_user";
 if ($mine) $sql .= " WHERE s.id_user = ?";
 $sql .= " ORDER BY s.id_sparepart DESC";
 $stmt = mysqli_prepare($koneksi, $sql);
@@ -52,20 +52,7 @@ $result = mysqli_stmt_get_result($stmt);
             <span>Motor, mobil &amp; aksesori</span>
           </div>
         </div>
-        <div class="market-hero-art" aria-hidden="true">
-          <div class="hero-visual-glow"></div>
-          <div class="hero-visual-card">
-            <div class="hero-visual-top">
-              <span class="hero-mini-logo">PH</span>
-              <span class="hero-live"><i></i> MARKETPLACE</span>
-            </div>
-            <div class="hero-part-shape"><span></span><span></span><span></span></div>
-            <div class="hero-visual-caption">
-              <span>Katalog komunitas</span>
-              <strong>Temukan. Cocokkan. Jalan.</strong>
-            </div>
-          </div>
-        </div>
+        <img src="uploads/parthub_ph_logo_siap_download_svg.svg" class="hero-photo" alt="">
       </section>
       <section class="category-section mb-4" aria-label="Kategori sparepart">
         <div class="section-heading">

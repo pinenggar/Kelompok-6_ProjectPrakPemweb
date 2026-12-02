@@ -1,6 +1,10 @@
 <?php
-function simpanGambarUnggahan($file)
+function simpanGambarUnggahan($file, $folder = 'sparepart')
 {
+  if (!in_array($folder, ['sparepart', 'profile'], true)) {
+    throw new InvalidArgumentException('Folder unggahan tidak diizinkan.');
+  }
+
   if ($file === null || !isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
     return ['path' => null, 'error' => null];
   }
@@ -37,7 +41,7 @@ function simpanGambarUnggahan($file)
     return ['path' => null, 'error' => 'gambar_format'];
   }
 
-  $directory = __DIR__ . '/../uploads/sparepart';
+  $directory = __DIR__ . '/../uploads/' . $folder;
   if (!is_dir($directory) || !is_writable($directory)) {
     return ['path' => null, 'error' => 'gambar_upload'];
   }
@@ -47,12 +51,12 @@ function simpanGambarUnggahan($file)
     return ['path' => null, 'error' => 'gambar_upload'];
   }
 
-  return ['path' => 'uploads/sparepart/' . $filename, 'error' => null];
+  return ['path' => 'uploads/' . $folder . '/' . $filename, 'error' => null];
 }
 
 function hapusGambarUnggahan($path)
 {
-  if (!preg_match('#^uploads/sparepart/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$#D', (string)$path)) {
+  if (!preg_match('#^uploads/(?:sparepart|profile)/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$#D', (string)$path)) {
     return;
   }
 

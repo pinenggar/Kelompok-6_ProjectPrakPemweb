@@ -5,7 +5,7 @@ require_once "config/koneksi.php";
 
 $id = (int)($_GET['id'] ?? 0);
 
-$sql = "SELECT s.*, u.username, u.no_wa, u.alamat FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE s.id_sparepart = ?";
+$sql = "SELECT s.*, u.username, u.no_wa, u.alamat, u.foto_profil FROM sparepart s JOIN users u ON u.id_user = s.id_user WHERE s.id_sparepart = ?";
 $stmt = mysqli_prepare($koneksi, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
@@ -58,15 +58,34 @@ $pesan = urlencode("Halo, saya tertarik dengan sparepart \"{$data['nama_sparepar
           <p class="m-0"><span class="fw-bold">Status : </span>
             <span class="fw-bold <?= $tersedia ? 'text-success' : 'text-danger' ?>"><?= e($data['status']) ?></span>
           </p>
-          <p class="m-0"><span class="fw-bold">Penjual : </span><?= e($data['username']) ?></p>
           <p class="m-0"><span class="fw-bold">Lokasi : </span><?= nl2br(e($data['alamat'] ?: 'Alamat belum diisi')) ?></p>
           <p class="mb-3"><span class="fw-bold">Dipasang : </span><?= e(date('d M Y', strtotime($data['created_at']))) ?></p>
 
           <h6 class="fw-bold">Deskripsi</h6>
           <p><?= nl2br(e($data['deskripsi'] ?: '-')) ?></p>
 
+          <section class="detail-seller" aria-labelledby="detailSellerHeading">
+            <h3 class="detail-seller-heading" id="detailSellerHeading">Informasi penjual</h3>
+            <div class="detail-seller-row">
+              <a class="detail-seller-profile" href="profile.php?id=<?= (int)$data['id_user'] ?>">
+                <span class="detail-seller-avatar">
+                  <?php if ($data['foto_profil'] !== ''): ?>
+                    <img src="<?= e(gambar($data['foto_profil'])) ?>" alt="">
+                  <?php else: ?>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 21v-1a8 8 0 0 1 16 0v1z"></path>
+                    </svg>
+                  <?php endif; ?>
+                </span>
+                <span class="detail-seller-name"><?= e($data['username']) ?></span>
+              </a>
+              <a class="detail-seller-link" href="profile.php?id=<?= (int)$data['id_user'] ?>">Detail penjual</a>
+            </div>
+          </section>
+
           <?php if ($tersedia && !$milikSaya): ?>
-            <a href="https://wa.me/<?= e($wa) ?>?text=<?= $pesan ?>" target="_blank" rel="noopener" class="btn btn-success btn-lg shadow">
+            <a href="https://wa.me/<?= e($wa) ?>?text=<?= $pesan ?>" target="_blank" rel="noopener" class="btn btn-success btn-lg shadow mt-3">
               Hubungi Penjual via WhatsApp
             </a>
           <?php endif; ?>

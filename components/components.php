@@ -13,7 +13,7 @@ function gambar($url) {
   if ($url !== '' && preg_match('#^https?://#i', $url) && filter_var($url, FILTER_VALIDATE_URL)) {
     return $url;
   }
-  if (preg_match('#^uploads/sparepart/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$#D', $url)) {
+  if (preg_match('#^uploads/(?:sparepart|profile)/[a-f0-9]{32}\.(?:jpg|png|gif|webp)$#D', $url)) {
     return $url;
   }
   return "https://placehold.co/600x400?text=Tanpa+Gambar";
@@ -69,6 +69,7 @@ function listAlert($status)
     case "url_salah":         alert("danger", "Error: URL gambar harus diawali http:// atau https://"); break;
     case "gagal":             alert("danger", "Error: Terjadi kesalahan"); break;
     case "profile_saved":     alert("success", "Profil berhasil diperbarui."); break;
+    case "profile_image_saved": alert("success", "Foto profil atau sampul berhasil diperbarui."); break;
     case "profile_duplicate": alert("danger", "Username sudah digunakan akun lain."); break;
     case "profile_invalid":   alert("danger", "Username, nomor WhatsApp, atau alamat tidak valid."); break;
     case "profile_current_password": alert("danger", "Password saat ini tidak sesuai."); break;
@@ -125,8 +126,42 @@ function cardSparepart($d)
 <?php
 }
 
+function cardProductListing($d)
+{
+  $milikSaya = is_login() && (int)$_SESSION['id_user'] === (int)$d['id_user'];
+?>
+  <article class="product-list-card">
+    <a class="product-list-image-link" href="detail.php?id=<?= (int)$d['id_sparepart'] ?>" aria-label="Lihat <?= e($d['nama_sparepart']) ?>">
+      <img src="<?= e(gambar($d['gambar_url'])) ?>" alt="<?= e($d['nama_sparepart']) ?>" loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Gambar+Error'">
+      <?php if ($d['status'] === 'Terjual'): ?><span class="badge text-bg-danger product-list-status">Terjual</span><?php endif; ?>
+    </a>
+    <div class="product-list-info">
+      <p class="product-list-price"><?= rupiah($d['harga']) ?></p>
+      <a class="product-list-title" href="detail.php?id=<?= (int)$d['id_sparepart'] ?>"><?= e($d['nama_sparepart']) ?></a>
+      <a class="product-list-seller" href="profile.php?id=<?= (int)$d['id_user'] ?>">Penjual: <?= e($d['username']) ?></a>
+      <p class="product-list-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.2 8 12 8 12s8-6.8 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"></path></svg>
+        <span><?= e($d['alamat'] ?: 'Alamat belum diisi') ?></span>
+      </p>
+      <div class="product-list-actions">
+        <a href="detail.php?id=<?= (int)$d['id_sparepart'] ?>" class="product-detail-link">Lihat detail</a>
+        <?php if ($milikSaya): ?>
+          <a href="update.php?id=<?= (int)$d['id_sparepart'] ?>" class="product-owner-link">Edit</a>
+          <form action="logic/delete.logic.php" method="post" onsubmit="return confirm('Yakin hapus iklan ini?')">
+            <input type="hidden" name="id" value="<?= (int)$d['id_sparepart'] ?>">
+            <button type="submit" class="product-owner-link product-delete-link">Hapus</button>
+          </form>
+        <?php endif; ?>
+      </div>
+    </div>
+  </article>
+<?php
+}
+
 function navbar($showBrand = true, $showMainLinks = true)
 {
+  $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 ?>
   <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
     <div class="container">
@@ -137,10 +172,10 @@ function navbar($showBrand = true, $showMainLinks = true)
       <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <?php if (is_login() && $showMainLinks): ?>
-            <li class="nav-item"><a class="nav-link" href="index.php">Dasbor</a></li>
-            <li class="nav-item"><a class="nav-link" href="search.php">Search</a></li>
-            <li class="nav-item"><a class="nav-link" href="for-you.php">For You</a></li>
-            <li class="nav-item"><a class="nav-link" href="profile.php">Profil</a></li>
+            <li class="nav-item"><a class="nav-link<?= $currentPage === 'index.php' ? ' active' : '' ?>" href="index.php" <?= $currentPage === 'index.php' ? 'aria-current="page"' : '' ?>>Dasbor</a></li>
+            <li class="nav-item"><a class="nav-link<?= $currentPage === 'search.php' ? ' active' : '' ?>" href="search.php" <?= $currentPage === 'search.php' ? 'aria-current="page"' : '' ?>>Search</a></li>
+            <li class="nav-item"><a class="nav-link<?= $currentPage === 'for-you.php' ? ' active' : '' ?>" href="for-you.php" <?= $currentPage === 'for-you.php' ? 'aria-current="page"' : '' ?>>For You</a></li>
+            <li class="nav-item"><a class="nav-link<?= $currentPage === 'profile.php' ? ' active' : '' ?>" href="profile.php" <?= $currentPage === 'profile.php' ? 'aria-current="page"' : '' ?>>Profil</a></li>
           <?php endif; ?>
         </ul>
         <?php if (is_login()): ?>

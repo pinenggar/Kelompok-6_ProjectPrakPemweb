@@ -7,6 +7,8 @@ CREATE TABLE `users` (
   `username` varchar(100) NOT NULL,
   `no_wa` varchar(20) NOT NULL,
   `alamat` varchar(255) NOT NULL DEFAULT '',
+  `foto_profil` varchar(500) NOT NULL DEFAULT '',
+  `foto_sampul` varchar(500) NOT NULL DEFAULT '',
   `password` varchar(255) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id_user`),
